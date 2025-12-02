@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Christmas Lucky Draw 2025</title>
+<style>
+  :root{
+    --bg:#fff7f7;
+    --accent:#d73b3b;
+    --accent-dark:#a52929;
+    --muted:#555;
+    --green:#0f6b34;
+    --card:#fff;
+    --shadow:0 18px 46px rgba(12,12,12,0.08);
+    --radius:18px;
+  }
+  html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#fff);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial;color:#222;-webkit-font-smoothing:antialiased}
+
+  /* snow */
+  .snow{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+  .snow span{position:absolute;background:white;border-radius:50%;animation:fall linear infinite}
+  @keyframes fall{0%{transform:translateY(-10vh);opacity:0}50%{opacity:1}100%{transform:translateY(110vh);opacity:0}}
+
+  /* floating mute */
+  #muteBtnGlobal{
+    position:fixed;right:16px;top:16px;z-index:1100;display:none;
+    background:#fff;border:1px solid #eee;padding:8px 12px;border-radius:10px;
+    cursor:pointer;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,0.06)
+  }
+
+  /* splash */
+  .splash{position:fixed;left:0;top:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px;background:linear-gradient(180deg,rgba(255,250,250,0.97),rgba(255,255,255,0.96));}
+  .splash-card{width:min(980px,94%);background:var(--card);border-radius:20px;padding:32px;box-shadow:var(--shadow);text-align:center}
+  .title{font-size:28px;font-weight:900;color:var(--accent-dark);margin-bottom:14px}
+  .line{font-size:20px;font-weight:700;color:#222;opacity:0;display:block;margin:10px auto;max-width:880px;line-height:1.4}
+  .line.show{animation:fadeInUp .8s forwards}
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .play-btn{
+    margin-top:22px;background:linear-gradient(180deg,var(--accent),var(--accent-dark));
+    color:white;border:none;padding:14px 20px;border-radius:14px;font-size:16px;font-weight:900;
+    cursor:pointer;box-shadow:0 10px 28px rgba(215,52,71,0.14)
+  }
+  .small-muted{margin-top:12px;color:var(--muted);font-weight:700}
+
+  /* main */
+  .wrap{max-width:920px;margin:36px auto;padding:20px;position:relative;z-index:2}
+  .card{background:var(--card);border-radius:20px;padding:24px;box-shadow:var(--shadow);text-align:center}
+  header{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:12px}
+  .brand{font-weight:900;font-size:22px;color:var(--accent-dark)}
+  .meta{color:var(--muted);font-weight:700}
+  h1{color:var(--accent-dark)}
+  p.lead{color:var(--muted);font-weight:600;margin-bottom:18px}
+  .btn-primary{
+    background:linear-gradient(180deg,var(--accent),var(--accent-dark));color:white;
+    padding:12px 18px;border-radius:12px;border:none;font-weight:800;cursor:pointer;
+    box-shadow:0 10px 28px rgba(215,52,71,0.12)
+  }
+  label{display:block;margin:14px auto 6px;font-weight:700;text-align:center}
+  input{width:92%;max-width:520px;padding:10px;border-radius:10px;border:1px solid #eee;margin:8px auto;display:block;text-align:center}
+  .codebox{margin-top:12px;font-size:22px;font-weight:900;color:var(--green)}
+  #msg{margin-top:12px;color:var(--muted);font-weight:700}
+
+  @media(max-width:700px){
+    .title{font-size:22px}
+    .line{font-size:18px}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- mute button -->
+<button id="muteBtnGlobal">🔊 Mute</button>
+
+<!-- snow -->
+<div class="snow" id="snowLayer"></div>
+
+<!-- splash intro -->
+<div class="splash" id="splash">
+  <div class="splash-card">
+    <div class="title">Christmas Lucky Draw 2025</div>
+
+    <div id="l1" class="line">🎁 Hey! Did you know that a Christmas celebration is happening on our campus?</div>
+    <div id="l2" class="line">⏰ <b>Date:</b> 18 December 2025 • <b>Time:</b> 5:30 PM</div>
+    <div id="l3" class="line">📍 <b>Venue:</b> SAC Building</div>
+    <div id="l4" class="line">Come and join us — all are welcome.</div>
+
+    <button id="playBtn" class="play-btn">🔔 Play Bells & Participate</button>
+    <div class="small-muted">Tap to begin your Lucky Draw entry</div>
+  </div>
+</div>
+
+<!-- main form -->
+<div class="wrap" id="main" aria-hidden="true">
+  <div class="card">
+    <header>
+      <div class="brand">Christmas Lucky Draw</div>
+      <div class="meta">18 Dec 2025 • 5:30 PM • SAC Building</div>
+    </header>
+
+    <h1>Join the Lucky Draw</h1>
+    <p class="lead">Generate your participation code, enter your details, and submit. Winners will receive prizes during the celebration.</p>
+
+    <button id="generateBtn" class="btn-primary">Generate Participation Code</button>
+    <div id="codeContainer" class="codebox" style="display:none"></div>
+
+    <label>Name</label>
+    <input id="name" type="text" placeholder="Your full name">
+
+    <label>ID Number</label>
+    <input id="idnumber" type="text" placeholder="Student / Employee ID">
+
+    <label>Mobile Number</label>
+    <input id="mobile" type="tel" placeholder="+91xxxxxxxxxx">
+
+    <button id="submitBtn" class="btn-primary" style="margin-top:16px">Submit Entry</button>
+
+    <div id="msg"></div>
+  </div>
+</div>
+
+<!-- Bells audio -->
+<audio id="bellsAudio" preload="auto">
+  <source id="bellsSrc" src="bells.mp3">
+</audio>
+
+<script>
+/* =======================
+   CONFIGURATION (injected)
+   ======================= */
+const AS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbymhElRfozBNvWen84rl_G8TmjGdpeenV1hJ_dxVIxVi8TCmFc5RAAZYs0DrbDeH28_/exec';
+const AUDIO_SRC = "bells.mp3";
+
+/* ===== Snow ===== */
+(function(){
+  const snow = document.getElementById('snowLayer');
+  for(let i=0;i<28;i++){
+    const s = document.createElement('span');
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.top = (Math.random()*-20) + 'vh';
+    s.style.width = s.style.height = (4 + Math.random()*8) + 'px';
+    s.style.opacity = (0.4 + Math.random()*0.6).toFixed(2);
+    s.style.animationDuration = (7 + Math.random()*10) + 's';
+    s.style.animationDelay = (Math.random()*-20) + 's';
+    snow.appendChild(s);
+  }
+})();
+
+/* ===== Audio & Mute ===== */
+const bellsAudio = document.getElementById('bellsAudio');
+document.getElementById('bellsSrc').src = AUDIO_SRC;
+const muteBtn = document.getElementById('muteBtnGlobal');
+
+let muted = false;
+try{ muted = (localStorage.getItem('lucky_draw_muted') === 'true'); }catch(e){}
+function updateMute(){
+  muteBtn.textContent = muted ? "🔇 Muted" : "🔊 Mute";
+  bellsAudio.muted = muted;
+}
+muteBtn.addEventListener('click', ()=>{
+  muted = !muted;
+  try{ localStorage.setItem('lucky_draw_muted', muted ? "true" : "false"); }catch(e){}
+  updateMute();
+});
+updateMute();
+
+/* ===== Intro Lines Animation ===== */
+function showIntroLines(){
+  ['l1','l2','l3','l4'].forEach((id,i)=>{
+    setTimeout(()=>{ document.getElementById(id).classList.add('show'); }, i*1200);
+  });
+}
+showIntroLines();
+
+/* ===== Play Bells → Show Form ===== */
+const playBtn = document.getElementById('playBtn');
+const splash = document.getElementById('splash');
+
+playBtn.addEventListener('click', async ()=>{
+  try { await bellsAudio.play(); } catch(e){}
+  muteBtn.style.display = "inline-flex";
+  updateMute();
+  setTimeout(()=>{ splash.style.display="none"; document.getElementById('main').removeAttribute('aria-hidden'); }, 1000);
+});
+
+/* ===== Participation Code ===== */
+function randomCode(len=8){
+  const chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  let out='';
+  for(let i=0;i<len;i++) out+=chars[Math.floor(Math.random()*chars.length)];
+  return out;
+}
+document.getElementById('generateBtn').addEventListener('click', ()=>{
+  const c = document.getElementById('codeContainer');
+  c.style.display="block";
+  c.textContent = randomCode();
+  window.generatedCode = c.textContent;
+  setMsg("");
+});
+
+/* ===== Device ID ===== */
+function getDeviceId(){
+  try{
+    let id = localStorage.getItem('lucky_draw_device');
+    if(id) return id;
+    id = "dev-" + Math.random().toString(36).substring(2);
+    localStorage.setItem('lucky_draw_device', id);
+    return id;
+  }catch(e){ return "dev-fallback-"+Date.now(); }
+}
+
+/* ===== Submit Entry ===== */
+document.getElementById('submitBtn').addEventListener('click', submitEntry);
+
+async function submitEntry(){
+  const name = document.getElementById('name').value.trim();
+  const idn  = document.getElementById('idnumber').value.trim();
+  const mob  = document.getElementById('mobile').value.trim();
+  const code = window.generatedCode || "";
+  const deviceId = getDeviceId();
+
+  if(!code) return setMsg("Please generate a participation code.", true);
+  if(!name || !idn || !mob) return setMsg("Please fill all fields.", true);
+
+  setMsg("Submitting...");
+
+  try{
+    const body = new URLSearchParams();
+    body.append("code", code);
+    body.append("name", name);
+    body.append("idnumber", idn);
+    body.append("mobile", mob);
+    body.append("deviceId", deviceId);
+
+    const resp = await fetch(AS_ENDPOINT,{
+      method:"POST",
+      headers:{ "Content-Type":"application/x-www-form-urlencoded" },
+      body: body.toString()
+    });
+
+    const text = await resp.text();
+    let data = null; try{ data = JSON.parse(text); }catch(e){}
+
+    if(data && data.status === "ok"){
+      setMsg(`Thank you! Your code: ${data.code}. Prizes will be distributed on 18 Dec 2025 at 5:30 PM.`);
+      lockForm();
+    } else {
+      setMsg("Error: " + (data?.message || "Unknown"), true);
+    }
+  }catch(err){
+    setMsg("Network error: " + err.message, true);
+  }
+}
+
+function lockForm(){
+  document.getElementById("generateBtn").disabled = true;
+  document.getElementById("submitBtn").disabled = true;
+  ["name","idnumber","mobile"].forEach(id => document.getElementById(id).disabled = true);
+}
+
+function setMsg(msg, err=false){
+  const m = document.getElementById('msg');
+  m.style.color = err ? "red" : "var(--muted)";
+  m.textContent = msg;
+}
+</script>
+</body>
+</html>
