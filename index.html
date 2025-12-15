@@ -101,6 +101,9 @@
 
     <h1>Join the Lucky Draw</h1>
     <p class="lead">Generate your participation code, enter your details, and submit. Winners will receive prizes during the celebration.</p>
+    <p class="lead" style="color:#a52929; font-weight:700;">
+  ⚠️ Please enter your details accurately. You will have only <u>one chance</u> to submit this form.
+</p>
 
     <button id="generateBtn" class="btn-primary">Generate Participation Code</button>
     <div id="codeContainer" class="codebox" style="display:none"></div>
@@ -109,10 +112,11 @@
     <input id="name" type="text" placeholder="Your full name">
 
     <label>ID Number</label>
-    <input id="idnumber" type="text" placeholder="Student / Employee ID">
+    <input id="idnumber" type="text" placeholder="Student ID">
 
     <label>Mobile Number</label>
-    <input id="mobile" type="tel" placeholder="+91xxxxxxxxxx">
+    <input id="mobile" type="tel" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric">
+
 
     <button id="submitBtn" class="btn-primary" style="margin-top:16px">Submit Entry</button>
 
@@ -220,8 +224,13 @@ async function submitEntry(){
   const code = window.generatedCode || "";
   const deviceId = getDeviceId();
 
-  if(!code) return setMsg("Please generate a participation code.", true);
-  if(!name || !idn || !mob) return setMsg("Please fill all fields.", true);
+  
+// Mobile number validation: exactly 10 digits
+const mobilePattern = /^[0-9]{10}$/;
+if(!mobilePattern.test(mob)){
+  return setMsg("Please enter a valid 10-digit mobile number.", true);
+}
+
 
   setMsg("Submitting...");
 
